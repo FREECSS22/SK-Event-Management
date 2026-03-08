@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="shortcut icon" href="image/sklogo.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/event.css">
+    <title>SK Event Management</title>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-md fixed-top bg-primary navbar-light">
+            <div class="container-fluid">
+                <a href="index.html" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-decoration-none text-dark">
+                    <img src="image/sklogo.png" alt="Sk logo" height="50" width="50">
+                    <span class="fs-6 fw-semibold text-center">Sangguniang Kabataan <br> ng Tunasan</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <ul class="navbar-nav ms-auto mb-2 mb-md-0 fw-bolder text-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="event.html">Events</a>
+                        </li>
+                        <li>
+                            <a class="nav-link" href="https://skyasdo.muntinlupacity.gov.ph/morpy/?fbclid=IwY2xjawGdp0dleHRuA2FlbQIxMAABHY1WWo-0NQZN0Qh3zuo1kFlE8Yr8n77tMe5ZtlkEiGLPZ-uF3Bwz6BzxkQ_aem_2TkNN7eZBFIZa_J_m0BjGg">TORPY</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="FAQs.html">FAQs</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="event bg-secondary-subtle">
+        <div class="container text-center">
+            <h2 class="mb-3 pt-3">Recent Events</h2>
+            <p class="mb-5 text-muted">Discover our latest events and activities. Stay connected and be a part of our growing community.</p>
+
+            <div id="eventList" class="container mt-4"></div>
+            <div id="eventEmptyState" class="text-muted d-none">No upcoming events at the moment.</div>
+
+            <template id="eventTemplate">
+                <div class="row pb-4 align-items-center event-row">
+                    <div class="col-md-6 text-center event-image-col">
+                        <img src="" class="img-fluid rounded mb-3 event-image" alt="">
+                    </div>
+                    <div class="col-md-6 event-content-col">
+                        <h3 class="text-dark event-title"></h3>
+                        <p class="text-muted event-description"></p>
+                        <p><strong>Date:</strong> <span class="event-date"></span></p>
+                        <p><strong>Location:</strong> <span class="event-location"></span></p>
+                        <button type="button" class="btn btn-secondary event-register-btn">Register</button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <div class="modal fade" id="eventRegistrationModal" tabindex="-1" aria-labelledby="eventRegistrationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="eventRegistrationModalLabel">Event Registration</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="eventRegistrationForm" novalidate>
+                    <div class="modal-body">
+                        <img id="modalEventImage" src="" alt="" class="img-fluid rounded mb-3 modal-event-image">
+                        <p class="mb-3"><strong id="modalEventTitle"></strong></p>
+                        <input type="hidden" id="modalEventId">
+                        <div class="mb-3">
+                            <label for="participantName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="participantName" required minlength="2" maxlength="80">
+                        </div>
+                        <div class="mb-3">
+                            <label for="participantEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="participantEmail" required maxlength="120">
+                        </div>
+                        <div class="mb-3">
+                            <label for="participantPhone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="participantPhone" required minlength="7" maxlength="20">
+                        </div>
+                        <div class="mb-3">
+                            <label for="participantAddress" class="form-label">Address</label>
+                            <input type="text" class="form-control" id="participantAddress" required minlength="5" maxlength="150">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit Registration</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="d-flex flex-wrap justify-content-between align-items-center p-3 border-top bg-primary">
+        <div class="col-md-4 d-flex align-items-center">
+            <a href="index.html" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1">
+                <img src="image/sklogo.png" alt="sk logo" width="50" height="50">
+            </a>
+            <span class="text-body-secondary">&copy; 2024 SK Tunasan Online Registration System. All rights reserved.</span>
+        </div>
+        <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+            <li class="ms-3">
+                <a class="text-dark" href="https://web.facebook.com/SKTunasan" aria-label="Visit SK Tunasan on Facebook">
+                    <i class="bi bi-facebook h3"></i>
+                </a>
+            </li>
+            <li class="ms-3">
+                <a class="text-dark" href="https://web.facebook.com/SKTunasan" aria-label="Message SK Tunasan on Messenger">
+                    <i class="bi bi-messenger h3"></i>
+                </a>
+            </li>
+            <li class="ms-3">
+                <a class="text-dark" href="https://web.facebook.com/SKTunasan" aria-label="Email SK Tunasan">
+                    <i class="bi bi-envelope-at-fill h3"></i>
+                </a>
+            </li>
+        </ul>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/event.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1.5rem 0;
+}
+
+body {
+    background: #faf8f2;
+}
+
+.form-box {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 625px;
+    border: 1px solid rgba(189, 151, 82, 0.25);
+}
+
+.nav-pills .nav-link {
+    color: #5f5138;
+    border: 1px solid rgba(189, 151, 82, 0.35);
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+    color: #2a1f0c;
+    background-color: #d9c39a;
+}
+
+.field-error {
+    display: block;
+    min-height: 1rem;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.password-checklist {
+    margin: 0.5rem 0 0;
+    padding-left: 1rem;
+    font-size: 0.82rem;
+    color: #6b5d45;
+}
+
+.password-checklist li {
+    margin-bottom: 0.2rem;
+}
+
+.password-checklist li.valid {
+    color: #198754;
+}
+
+@media (max-width: 576px) {
+    .form-box {
+        padding: 1.5rem;
+    }
+}
+
+.btn-primary {
+    color: #2a1f0c;
+    background-color: #d9c39a;
+    border-color: #d9c39a;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    color: #2a1f0c;
+    background-color: #ccb17d;
+    border-color: #ccb17d;
+}
+
+.btn-outline-secondary {
+    color: #5f5138;
+    border-color: #ccb17d;
+}
+
+.btn-outline-secondary:hover {
+    color: #2a1f0c;
+    background-color: #f2e8d5;
+    border-color: #ccb17d;
+}
+
+.is-invalid,
+.is-invalid:focus {
+    border-color: #b02a37;
+    box-shadow: 0 0 0 0.25rem rgba(176, 42, 55, 0.2);
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 10px; 
+}
+
+::-webkit-scrollbar-track {
+    background: #faf8f2;
+    border-radius: 10px; 
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #bd9752; 
+    border-radius: 10px;
+    border: 2px solid #faf8f2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #a47d3e;
+}
+
+/* Custom text selection styles */
+::selection {
+    background-color: #bd9752;
+    color: #faf8f2;
+}

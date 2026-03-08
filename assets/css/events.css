@@ -1,0 +1,75 @@
+.content-wrapper {
+    padding-top: 5.5rem;
+    padding-bottom: 2rem;
+}
+
+.table {
+    background: #fff;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 0.3rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+}
+
+.status-pill.upcoming {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-pill.previous {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.event-thumb {
+    width: 70px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.modal {
+    width: min(92vw, 760px);
+    height: auto;
+    max-height: 88vh;
+    overflow: hidden;
+    border: 1px solid rgba(189, 151, 82, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+    background: #ffffff;
+}
+
+#addEventModal,
+#editEventModal {
+    width: min(92vw, 660px);
+}
+
+#addEventModal form,
+#editEventModal form {
+    max-height: calc(88vh - 120px);
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+#deleteEventModal,
+#signOutModal {
+    width: min(92vw, 420px);
+    overflow: auto;
+}
+
+#helpModal {
+    width: min(92vw, 520px);
+    overflow: auto;
+}
+
+.action-btns .btn {
+    margin-right: 0.2rem;
+}

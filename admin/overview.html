@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="shortcut icon" href="../image/sklogo.png" type="image/x-icon">
+    <link rel="stylesheet" href="../assets/css/admin-shared.css">
+    <link rel="stylesheet" href="../assets/css/overview.css">
+    <title>SK Event Management - Admin Overview</title>
+</head>
+<body>
+    <nav class="navbar bg-primary-subtle fixed-top">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <img src="../image/sklogo.png" alt="SK Logo Toggler" class="img-fluid" style="width: 40px; height: 40px;">
+            </button>
+            <span class="navbar-brand fw-semibold ms-2">Admin Dashboard</span>
+        </div>
+
+        <div class="offcanvas offcanvas-start bg-primary-subtle" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+            <div class="offcanvas-header">
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div class="text-center mb-4">
+                    <img src="../image/sklogo.png" alt="SK Logo" class="rounded-circle mb-2" width="80" height="80">
+                    <h5 class="fw-bold mb-0">SANGGUNIANG KABATAAN</h5>
+                    <p class="text-muted mb-1">NG TUNASAN</p>
+                    <small class="text-muted">Role: Admin</small>
+                </div>
+                <ul class="navbar-nav flex-column mb-auto">
+                    <li class="nav-item"><a href="overview.html" class="nav-link text-dark active"><i class="bi bi-house-fill me-2"></i>Overview</a></li>
+                    <li class="nav-item"><a href="user.html" class="nav-link text-dark"><i class="bi bi-person-fill me-2"></i>User</a></li>
+                    <li class="nav-item"><a href="events.html" class="nav-link text-dark"><i class="bi bi-calendar-event me-2"></i>Event</a></li>
+                    <li class="nav-item"><a href="registration.html" class="nav-link text-dark"><i class="bi bi-pen-fill me-2"></i>Registration</a></li>
+                </ul>
+                <hr>
+                <ul class="navbar-nav flex-column mt-auto">
+                    <li class="nav-item"><a href="#" id="resetDemoBtn" class="nav-link text-dark"><i class="bi bi-arrow-counterclockwise me-2"></i>Reset Demo Data</a></li>
+                    <li class="nav-item"><a href="#" id="signOutBtn" class="nav-link text-dark"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+                    <li class="nav-item"><a href="#" id="helpBtn" class="nav-link text-dark"><i class="bi bi-question-circle me-2"></i>Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content-wrapper container-fluid">
+        <div class="d-flex flex-wrap align-items-end justify-content-between mb-3">
+            <div>
+                <h2 class="mb-1">Overview</h2>
+                <p class="mb-0">Welcome to the Sangguniang Kabataan Dashboard.</p>
+            </div>
+            <small class="text-muted" id="lastUpdated">Last updated: --</small>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card metric-card text-center"><div class="card-body">
+                    <h5 class="card-title">Active Youth</h5>
+                    <p class="card-text fs-3" id="activeYouthCount">0</p>
+                    <p class="metric-trend mb-1" id="activeYouthTrend">--</p>
+                    <small class="metric-state text-muted" id="activeYouthState">Waiting for data</small>
+                </div></div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card metric-card text-center"><div class="card-body">
+                    <h5 class="card-title">Active Admins</h5>
+                    <p class="card-text fs-3" id="activeAdminsCount">1</p>
+                    <p class="metric-trend mb-1" id="activeAdminsTrend">--</p>
+                    <small class="metric-state text-muted" id="activeAdminsState">Waiting for data</small>
+                </div></div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card metric-card text-center"><div class="card-body">
+                    <h5 class="card-title">Upcoming Events</h5>
+                    <p class="card-text fs-3" id="upcomingEventsCount">0</p>
+                    <p class="metric-trend mb-1" id="upcomingEventsTrend">--</p>
+                    <small class="metric-state text-muted" id="upcomingEventsState">Waiting for data</small>
+                </div></div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card metric-card text-center"><div class="card-body">
+                    <h5 class="card-title">Previous Events</h5>
+                    <p class="card-text fs-3" id="previousEventsCount">0</p>
+                    <p class="metric-trend mb-1" id="previousEventsTrend">--</p>
+                    <small class="metric-state text-muted" id="previousEventsState">Waiting for data</small>
+                </div></div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card metric-card text-center"><div class="card-body">
+                    <h5 class="card-title">Inactive Youth</h5>
+                    <p class="card-text fs-3" id="inactiveYouthCount">0</p>
+                    <p class="metric-trend mb-1" id="inactiveYouthTrend">--</p>
+                    <small class="metric-state text-muted" id="inactiveYouthState">Waiting for data</small>
+                </div></div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card metric-card text-center"><div class="card-body">
+                    <h5 class="card-title">Registered Events</h5>
+                    <p class="card-text fs-3" id="registeredEventsCount">0</p>
+                    <p class="metric-trend mb-1" id="registeredEventsTrend">--</p>
+                    <small class="metric-state text-muted" id="registeredEventsState">Waiting for data</small>
+                </div></div>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+            <div class="col-12 col-lg-6">
+                <div class="card h-100"><div class="card-body">
+                    <h5 class="card-title">Monthly Registrations</h5>
+                    <div class="chart-wrap">
+                        <canvas id="registrationChart"></canvas>
+                    </div>
+                </div></div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="card h-100"><div class="card-body">
+                    <h5 class="card-title">Monthly Events</h5>
+                    <div class="chart-wrap">
+                        <canvas id="eventChart"></canvas>
+                    </div>
+                </div></div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Recent Activity</h5>
+                        <ul id="activityFeed" class="list-group list-group-flush">
+                            <li class="list-group-item text-muted">No recent activity yet.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="overlay" class="overlay"></div>
+
+    <div id="helpModal" class="modal p-3" style="height: auto;">
+        <h3>Help &amp; Support</h3>
+        <p>If you need help with any dashboard feature, refer to these sections:</p>
+        <ul>
+            <li><strong>Events</strong>: Manage and monitor event entries.</li>
+            <li><strong>Registration</strong>: Review participant registrations.</li>
+            <li><strong>Users</strong>: View and manage user accounts.</li>
+        </ul>
+        <button class="btn btn-primary mt-2" id="closeHelpModal">Close</button>
+    </div>
+
+    <div id="signOutModal" class="modal p-3" style="height: auto;">
+        <h3>Are you sure you want to sign out?</h3>
+        <p>If you sign out, you will need to log in again to access the dashboard.</p>
+        <button class="btn btn-danger mt-1 py-1 px-2 fs-6" id="confirmSignOut">Yes, Sign Out</button>
+        <button class="btn btn-primary mt-1 py-1 px-2 fs-6" id="closeSignOutModal">Cancel</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../assets/js/overview.js"></script>
+</body>
+</html>
